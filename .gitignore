@@ -1,0 +1,28 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Python кэш и байткод
+__pycache__/
+*.pyc
+*.pyo
+
+# Переменные окружения / секреты — САМОЕ ВАЖНОЕ
+.env
+*.env
+
+# IDE
+.idea/
+.vscode/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Логи
+*.log
+
+# OS-мусор
+.DS_Store
+Thumbs.db

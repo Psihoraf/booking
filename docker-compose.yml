@@ -1,0 +1,56 @@
+services:
+  booking_db:
+    container_name: "booking_db"
+    image: postgres:16
+    ports:
+      - "6432:5432"
+    environment:
+      POSTGRES_USER: abcde
+      POSTGRES_PASSWORD: abcde
+      POSTGRES_DB: booking
+    networks:
+      - myNetwork
+    volumes:
+      - pg-booking-data:/var/lib/postgresql/data
+
+  booking_cache:
+    container_name: "booking_cache"
+    image: redis:7.4
+    ports:
+      - "7379:6379"
+    networks:
+      - myNetwork
+
+  booking_back_service:
+    container_name: "booking_back"
+    build:
+      context: .
+    ports:
+      - "7777:8000"
+    networks:
+      - myNetwork
+    env_file:
+      - .env
+    depends_on:
+      - booking_db
+      - booking_cache
+
+  booking_celery_worker_service:
+    container_name: "booking_celery_worker"
+    build:
+      context: .
+    networks:
+      - myNetwork
+    env_file:
+      - .env
+    command: "celery --app=src.tasks.celery_app:celery_instance worker -l INFO"
+    depends_on:
+      - booking_db
+      - booking_cache
+
+networks:
+  myNetwork:
+    external: true
+
+volumes:
+  pg-booking-data:
